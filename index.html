@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator Taxe 2026 — Formis</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#1a1a1a;color:#e8e8e8;min-height:100vh;padding:0}
+.page{max-width:780px;margin:0 auto;padding:2rem 1.5rem 3rem}
+
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:1px solid #2e2e2e}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;background:#7c6fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;letter-spacing:-.5px}
+.logo-name{font-size:17px;font-weight:600;color:#f0f0f0}
+.logo-tag{font-size:12px;color:#888;margin-top:1px}
+.year-badge{font-size:12px;color:#888;background:#252525;border:1px solid #333;padding:4px 10px;border-radius:20px}
+
+.section-label{font-size:11px;font-weight:600;color:#666;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+
+.inputs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.input-block{display:flex;flex-direction:column;gap:6px}
+.input-block label{font-size:13px;color:#aaa}
+.input-block input{padding:9px 12px;font-size:14px;border:1px solid #333;border-radius:8px;background:#242424;color:#f0f0f0;font-family:inherit;width:100%;transition:border-color .15s}
+.input-block input:focus{outline:none;border-color:#7c6fff}
+.hint{font-size:11px;color:#555}
+
+.divid-wrap{background:#242424;border:1px solid #2e2e2e;border-radius:10px;padding:14px 16px;margin-bottom:1.5rem}
+.divid-row{display:flex;align-items:center;gap:12px}
+.divid-row label{font-size:13px;color:#aaa;white-space:nowrap}
+.divid-row input[type=range]{flex:1;accent-color:#7c6fff}
+.divid-val{font-size:13px;font-weight:600;color:#f0f0f0;min-width:38px;text-align:right}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1.5rem}
+.card{background:#242424;border:1px solid #2e2e2e;border-radius:12px;padding:14px;transition:border-color .2s}
+.card.best{border-color:#7c6fff;background:#1e1b33}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.card-name{font-size:12px;color:#888;font-weight:500}
+.best-pill{font-size:10px;background:#7c6fff22;color:#a89fff;padding:2px 8px;border-radius:20px;border:1px solid #7c6fff44}
+.card-net{font-size:21px;font-weight:600;color:#f0f0f0;margin-bottom:2px}
+.card-netlabel{font-size:11px;color:#555;margin-bottom:12px}
+.divider{border:none;border-top:1px solid #2e2e2e;margin:8px 0}
+.row{display:flex;justify-content:space-between;font-size:12px;padding:2px 0}
+.row span:first-child{color:#666}
+.row span:last-child{color:#ccc;font-weight:500}
+
+.chart-wrap{background:#242424;border:1px solid #2e2e2e;border-radius:12px;padding:16px;margin-bottom:1.5rem}
+.chart-title{font-size:12px;color:#666;margin-bottom:14px}
+.bar-group{display:flex;flex-direction:column;gap:10px}
+.bar-item{display:flex;align-items:center;gap:10px}
+.bar-label{font-size:12px;color:#888;width:110px;flex-shrink:0;text-align:right}
+.bar-track{flex:1;background:#1a1a1a;border-radius:4px;height:28px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:4px;transition:width .4s ease;display:flex;align-items:center;padding-left:10px}
+.bar-fill span{font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+.bar-micro .bar-fill{background:#7c6fff}
+.bar-profit .bar-fill{background:#4a9eff}
+.bar-pfa .bar-fill{background:#34d4a0}
+
+.cta{background:linear-gradient(135deg,#7c6fff,#5a4fcf);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:1.5rem;cursor:pointer;text-decoration:none;transition:opacity .15s}
+.cta:hover{opacity:.9}
+.cta-left p:first-child{font-size:15px;font-weight:600;color:#fff;margin-bottom:3px}
+.cta-left p:last-child{font-size:13px;color:#c4b8ff}
+.cta-btn{background:#fff;color:#5a4fcf;font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;white-space:nowrap;flex-shrink:0}
+
+.disclaimer{font-size:11px;color:#555;line-height:1.7;padding-top:12px;border-top:1px solid #2a2a2a}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-mark">F</div>
+      <div>
+        <div class="logo-name">Formis</div>
+        <div class="logo-tag">Înregistrare firme în România</div>
+      </div>
+    </div>
+    <div class="year-badge">Calculator taxe 2026</div>
+  </div>
+
+  <div class="section-label">Date de intrare</div>
+  <div class="inputs-grid">
+    <div class="input-block">
+      <label>Venituri anuale (lei)</label>
+      <input type="number" id="venituri" value="120000" step="1000" min="0">
+      <span class="hint">Cifra de afaceri / încasări totale</span>
+    </div>
+    <div class="input-block">
+      <label>Cheltuieli deductibile anuale (lei)</label>
+      <input type="number" id="cheltuieli" value="20000" step="1000" min="0">
+      <span class="hint">Fără salarii — calculate automat</span>
+    </div>
+  </div>
+
+  <div class="section-label">Distribuire dividende</div>
+  <div class="divid-wrap">
+    <div class="divid-row">
+      <label>Procent profit distribuit ca dividende</label>
+      <input type="range" id="divid-pct" min="0" max="100" value="100" step="5">
+      <span class="divid-val" id="divid-val">100%</span>
+    </div>
+  </div>
+
+  <div class="section-label">Comparativ net în buzunar / an</div>
+  <div class="cards" id="cards"></div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Comparativ vizual — net în buzunar</div>
+    <div class="bar-group" id="bars"></div>
+  </div>
+
+  <a class="cta" href="https://formis.ro" target="_blank">
+    <div class="cta-left">
+      <p>Înregistrează-ți firma cu Formis</p>
+      <p>SRL de la 851 lei total · PFA de la 499 lei · 100% online</p>
+    </div>
+    <div class="cta-btn">Începe acum →</div>
+  </a>
+
+  <p class="disclaimer">Calculator orientativ 2026 — salariu minim 4.050 lei, impozit dividende 16%, CASS dividende plafonat conform legislației în vigoare. SRL micro presupune 1 angajat la salariu minim. Rezultatele au caracter informativ. Consultați un contabil autorizat pentru decizii fiscale.</p>
+</div>
+
+<script>
+const SMIN=4050;
+const COST_ANG=1560*12;
+function fmt(n){return Math.round(n).toLocaleString('ro-RO')+' lei'}
+function cassDiv(d){
+  if(d<6*SMIN)return 0;
+  if(d<12*SMIN)return 6*SMIN*.10;
+  if(d<24*SMIN)return 12*SMIN*.10;
+  return 24*SMIN*.10;
+}
+function calcMicro(v,c,dp){
+  const imp=v*.01,cost=COST_ANG,prof=v-c-imp-cost;
+  if(prof<=0)return{net:0,rows:[['Profit net',fmt(0)]]};
+  const db=prof*(dp/100),dr=prof*(1-dp/100),id=db*.16,dn=db-id,cd=cassDiv(dn);
+  return{net:Math.max(0,dn-cd+dr),rows:[
+    ['Venituri',fmt(v)],['Impozit micro 1%',fmt(imp)],['Cost salariat',fmt(cost)],['Cheltuieli',fmt(c)],['Profit net firmă',fmt(prof)],
+    null,['Dividende brute',fmt(db)],['Impozit div. 16%',fmt(id)],['CASS dividende',fmt(cd)]
+  ]};
+}
+function calcProfit(v,c,dp){
+  const pb=v-c;if(pb<=0)return{net:0,rows:[['Profit brut',fmt(0)]]};
+  const ip=pb*.16,pn=pb-ip,db=pn*(dp/100),dr=pn*(1-dp/100),id=db*.16,dn=db-id,cd=cassDiv(dn);
+  return{net:Math.max(0,dn-cd+dr),rows:[
+    ['Venituri',fmt(v)],['Cheltuieli',fmt(c)],['Profit brut',fmt(pb)],['Impozit profit 16%',fmt(ip)],['Profit net firmă',fmt(pn)],
+    null,['Dividende brute',fmt(db)],['Impozit div. 16%',fmt(id)],['CASS dividende',fmt(cd)]
+  ]};
+}
+function calcPFA(v,c){
+  const vn=v-c;if(vn<=0)return{net:0,rows:[['Venit net',fmt(0)]]};
+  let cass;
+  if(vn<6*SMIN)cass=6*SMIN*.10;
+  else if(vn<=72*SMIN)cass=vn*.10;
+  else cass=72*SMIN*.10;
+  let cas=0;
+  if(vn>=24*SMIN)cas=24*SMIN*.25;
+  else if(vn>=12*SMIN)cas=12*SMIN*.25;
+  const baza=vn-cass-cas,imp=baza>0?baza*.10:0;
+  return{net:Math.max(0,vn-cass-cas-imp),rows:[
+    ['Venituri',fmt(v)],['Cheltuieli',fmt(c)],['Venit net',fmt(vn)],
+    null,['CASS 10%',fmt(cass)],['CAS 25%',fmt(cas)],['Impozit 10%',fmt(imp)]
+  ]};
+}
+function render(){
+  const v=parseFloat(document.getElementById('venituri').value)||0;
+  const c=parseFloat(document.getElementById('cheltuieli').value)||0;
+  const dp=parseFloat(document.getElementById('divid-pct').value);
+  document.getElementById('divid-val').textContent=dp+'%';
+  const micro=calcMicro(v,c,dp),profit=calcProfit(v,c,dp),pfa=calcPFA(v,c);
+  const results=[
+    {label:'SRL micro (1%)',data:micro,cls:'micro'},
+    {label:'SRL profit (16%)',data:profit,cls:'profit'},
+    {label:'PFA sistem real',data:pfa,cls:'pfa'}
+  ];
+  const maxNet=Math.max(micro.net,profit.net,pfa.net);
+  document.getElementById('cards').innerHTML=results.map(r=>{
+    const best=r.data.net===maxNet&&maxNet>0;
+    const rows=r.data.rows.map(row=>row?`<div class="row"><span>${row[0]}</span><span>${row[1]}</span></div>`:'<hr class="divider">').join('');
+    return`<div class="card${best?' best':''}">
+      <div class="card-top"><span class="card-name">${r.label}</span>${best?'<span class="best-pill">cel mai bun</span>':''}</div>
+      <div class="card-net">${fmt(r.data.net)}</div>
+      <div class="card-netlabel">net în buzunar / an</div>
+      <div>${rows}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('bars').innerHTML=results.map(r=>{
+    const pct=maxNet>0?Math.round((r.data.net/maxNet)*100):0;
+    return`<div class="bar-item">
+      <div class="bar-label">${r.label}</div>
+      <div class="bar-track bar-${r.cls}"><div class="bar-fill" style="width:${pct}%"><span>${fmt(r.data.net)}</span></div></div>
+    </div>`;
+  }).join('');
+}
+document.getElementById('venituri').addEventListener('input',render);
+document.getElementById('cheltuieli').addEventListener('input',render);
+document.getElementById('divid-pct').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
